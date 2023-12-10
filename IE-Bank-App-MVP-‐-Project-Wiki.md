@@ -287,25 +287,110 @@ To provide an in-depth analysis of how the IE Bank app aligns with the Microsoft
 
 ### Reliability (RE)
 
-1. **Design Alignment with Business Objectives (RE:01)**: The app’s simple and effective Flask and Vue.js architecture supports the business objective of providing a secure, easy-to-use banking platform. Avoiding unnecessary complexity, the app leverages Flask for backend services and Vue.js for a responsive frontend, aligning with the business's need for a reliable digital banking experience.
+### Reliability Design for All the Infrastructure Resources
 
-2. **User and System Flows Rating (RE:02)**: The backend’s `app.py` and frontend’s `index.js` files define clear user and system flows. These are prioritized based on business requirements, such as user authentication and transaction processing, ensuring critical flows are reliably supported.
+#### Azure App Service and Reliability
+- **Robust Hosting for Flask and Vue.js**: Our Flask backend and Vue.js frontend are hosted on Azure App Service, chosen for its robustness and reliability. This platform ensures our application components are resilient to failures and can handle varying loads efficiently.
+- **Built-in Features for High Availability**: Azure App Service provides built-in features like load balancing, auto-scaling, and automatic patching, which are crucial for maintaining the high availability of our banking application. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/scalability/reliability-azure-app-service)
 
-3. **Failure Mode Analysis (FMA) (RE:03)**: The application’s testing strategy, including unit and functional tests in the `tests` directory, helps identify potential failure modes in key components, supporting effective risk assessment and mitigation.
+#### Reliability in PostgreSQL - Flexible Server
+- **Database High Availability**: We use PostgreSQL Flexible Server on Azure for our database needs. It's configured for high availability, including features like automatic failover and standby replicas, ensuring continuous operation and data integrity. [Learn more](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-high-availability)
 
-4. **Reliability and Recovery Targets (RE:04)**: The use of Azure Web Apps and Azure Static Web Apps for hosting, with their built-in high availability features, demonstrates the app’s commitment to achieving high reliability targets.
+#### Azure Key Vault Availability and Redundancy
+- **Secure and Reliable Secret Management**: Azure Key Vault is integral to our application for managing secrets and encryption keys. Its redundancy and availability features ensure these critical assets are always accessible and secure, a vital aspect for a banking application. [Learn more](https://learn.microsoft.com/en-us/azure/key-vault/general/disaster-recovery-guidance)
 
-5. **Redundancy for Critical Flows (RE:05)**: The deployment strategy, which likely involves multiple instances on Azure, provides redundancy at the infrastructure level, especially for critical banking operations.
+#### Zone-Redundant Registry in Azure Container Registry
+- **Container Image Availability**: For Docker container image storage, we use Azure Container Registry with zone-redundancy. This ensures our container images are readily available for deployment, supporting our CI/CD pipeline and overall application reliability. [Learn more](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication)
 
-6. **Scalability Strategy (RE:06)**: The application's configuration files (`config.py` and `.env` files) facilitate a scalable environment setup, allowing for dynamic resource allocation based on demand.
+#### Available Azure Services by Region
+- **Strategic Service Selection**: In deploying the IE Bank App, we carefully select Azure services based on their availability in specific regions. This strategy ensures that our application remains operational and accessible to users globally, enhancing the user experience and trust. [Learn more](https://learn.microsoft.com/en-us/azure/availability-zones/az-overview)
 
-7. **Self-Preservation and Self-Healing Measures (RE:07)**: While specific implementation details are not provided, using Azure services potentially enables the app to self-heal by automatically restarting or redeploying failed instances.
+### Capacity, Performance and Cost Optimization Design
 
-8. **Resiliency Testing (RE:08)**: The presence of a comprehensive testing suite implies the inclusion of resiliency testing, although details on chaos engineering or load testing practices are not explicitly mentioned.
+#### Design Applications for Capacity
+- **Scalable Architecture**: IE Bank App's Flask backend and Vue.js frontend are designed with scalability in mind. This ensures that the application can efficiently handle increased user loads, especially during peak banking hours.
+- **Dynamic Resource Allocation**: Leveraging Azure's scalability features, we dynamically allocate resources to both the backend and frontend. This approach ensures efficient handling of user requests and maintains optimal performance. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/scalability/capacity)
 
-9. **BCDR Plans (RE:09)**: The use of Azure's cloud infrastructure suggests that Business Continuity and Disaster Recovery (BCDR) plans could be implemented, leveraging Azure’s backup and recovery features.
+#### Azure App Service and Cost Optimization
+- **Optimized Hosting**: Hosting our Flask backend and Vue.js frontend on Azure App Service allows us to balance performance with cost. We select appropriate service tiers and monitor resource usage to optimize costs while maintaining high performance. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/cost/optimize-app-service)
 
-10. **Health Indicators (RE:10)**: Utilizing Azure Monitor and Application Insights likely provides detailed health indicators, crucial for ongoing reliability assessment.
+#### Principles of Performance Efficiency
+- **Efficient Application Design**: Our application is designed for performance efficiency, adhering to Azure's well-architected framework principles. This ensures the smooth and responsive operation of the banking application.
+- **Performance Monitoring**: Regular monitoring of application performance helps us identify and address efficiency issues, ensuring the application consistently delivers a high-quality user experience. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/scalability/performance-efficiency)
+
+#### Capacity Best Practices
+- **Monitoring and Analysis**: We continuously monitor the IE Bank App's capacity needs and analyze usage patterns. This data informs our decisions about scaling and resource allocation, ensuring the application remains responsive under varying loads. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/scalability/capacity-best-practices)
+
+#### Checklist - Design for Cost
+- **Cost Management**: We adhere to a checklist for designing cost-efficient solutions, regularly reviewing and optimizing our cloud expenditure. This includes implementing budgeting and forecasting mechanisms to predict and control costs effectively. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/cost/design-checklist)
+
+#### Consumption and Fixed Cost Models
+- **Model Selection**: We evaluate both consumption-based and fixed cost models to determine the most cost-effective approach for our services. This decision is based on usage patterns, ensuring we optimize for cost without compromising on the performance and availability of the IE Bank App. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/cost/consumption-vs-fixed)
+
+
+### Monitoring for All Infrastructure Resources and Application Code
+
+#### Centralized Monitoring with Azure Monitor and Log Analytics
+- **Comprehensive Monitoring**: We utilize Azure Monitor and Log Analytics for centralized monitoring of our infrastructure and application. This setup allows us to collect, analyze, and act on telemetry data from both the Flask backend and Vue.js frontend.
+- **Integration with Application Code**: In our Flask application, we've integrated Azure Monitor to track application performance, error rates, and other vital metrics. Similarly, the Vue.js frontend is configured to send telemetry data to Azure Monitor, providing insights into client-side performance. [Learn more](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/resource-logs-overview)
+
+#### Diagnostic Settings in Azure Monitor
+- **Diagnostic Coverage**: We've configured diagnostic settings in Azure Monitor to capture logs and metrics across our Azure services. This includes capturing network metrics, database performance, and service health indicators.
+- **Alerts and Analysis**: The diagnostic data collected is used for generating alerts and for deeper analysis to understand usage patterns, performance bottlenecks, and potential areas of improvement. [Learn more](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings)
+
+#### Application Insights for Frontend and Backend
+- **Frontend Monitoring**: For the Vue.js frontend, we use the Azure Monitor Application Insights JavaScript SDK. This integration helps us monitor the user experience, track page views, and diagnose client-side issues. [Learn more](https://learn.microsoft.com/en-us/azure/azure-monitor/app/javascript)
+- **Backend Monitoring**: The Flask backend is also integrated with Application Insights. Using the Azure Monitor Trace Exporter, we track server-side operations, request handling, and performance metrics, providing a comprehensive view of the backend health. [Learn more](https://jcorioland.io/archives/2019/09/23/monitor-python-flask-web-app-azure-application-insights.html)
+
+#### Log Analytics Workspace
+- **Centralized Log Management**: All logs and metrics from our infrastructure and application code are sent to a Log Analytics workspace. This centralized approach allows us to perform complex queries, set up alerts, and gain valuable insights from our data.
+
+This monitoring setup ensures that we have a holistic view of the IE Bank App's performance and health, enabling proactive issue resolution and continuous improvement.
+
+### Incident Response
+
+#### Defining Service Level Indicators (SLIs) and Objectives (SLOs)
+- **SLI and SLO Implementation**: In the IE Bank App, we have defined specific Service Level Indicators (SLIs) and Service Level Objectives (SLOs) for each infrastructure resource. This includes metrics like request latency, error rates, and uptime percentages.
+- **Measurement and Monitoring**: These SLIs are continuously monitored using Azure Monitor and Application Insights, ensuring that we can track our performance against the set objectives. For instance, we measure the request latency and failure rates in both the Flask backend and Vue.js frontend.
+
+#### Cloud Monitoring and Service Level Objectives
+- **Azure Monitor for SLI Tracking**: Azure Monitor is used to track our SLIs in real-time, providing us with the necessary data to evaluate our adherence to the defined SLOs. [Learn more](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/monitor/service-level-objectives)
+- **Alert Configuration**: We have configured alerts in Azure Monitor to notify us when SLIs are at risk of breaching our SLOs, allowing for prompt response and mitigation.
+
+#### Azure Monitor Alerts
+- **Proactive Alerting System**: Our alerting system in Azure Monitor is set up to notify our team of potential issues before they impact users. This includes alerts for performance degradation, resource utilization spikes, and error rate increases.
+- **Best Practices in Alert Management**: We follow best practices for Azure Monitor alerts, ensuring that our alerts are meaningful, actionable, and aligned with our operational goals. [Learn more](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-best-practices)
+
+#### Incident Management Process
+- **Rapid Response and Resolution**: Our incident management process is designed for rapid response and resolution. Upon receiving an alert, our team follows a predefined procedure to diagnose and address the issue.
+- **Post-Incident Reviews**: After resolving an incident, we conduct a post-incident review to analyze the root cause and implement measures to prevent recurrence.
+
+This comprehensive approach to incident response ensures that the IE Bank App maintains high reliability and availability, with minimal impact on users during incidents.
+
+### Release Engineering
+
+#### Release Engineering in App Development
+- **Structured Release Process**: The IE Bank App follows a structured release process for both the Flask backend and Vue.js frontend. This process is designed to ensure stability and reliability in each release.
+- **Integration with CI/CD**: Our release engineering strategy is tightly integrated with our CI/CD pipeline, using GitHub Actions. This integration ensures automated testing and deployment, reducing the risk of human error. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/devops/release-engineering-app)
+
+#### Continuous Integration and Deployment
+- **Automated Workflows**: We use automated workflows in GitHub Actions for continuous integration and deployment. Every code commit triggers a series of automated tests, and upon successful completion, the code is deployed to the appropriate environment.
+- **Environment-Specific Deployments**: Different deployment strategies are employed for development, staging, and production environments, ensuring that each environment is managed according to its specific needs. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/devops/release-engineering-ci)
+
+#### Testing in Azure Environment
+- **Comprehensive Testing Strategy**: Our testing strategy includes unit tests, integration tests, and functional tests, ensuring that every aspect of the application is thoroughly tested before deployment.
+- **Performance Testing**: We conduct performance testing in an environment that closely mirrors production, allowing us to identify and address performance issues early. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/devops/release-engineering-testing)
+
+#### Performance of Deployment Infrastructure
+- **Monitoring Deployment Performance**: We continuously monitor the performance of our deployment infrastructure, ensuring that our CI/CD pipeline operates efficiently and effectively.
+- **Optimization Strategies**: Regular reviews and optimizations of our deployment processes are conducted to improve speed and reliability. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/devops/release-engineering-performance)
+
+#### Continuous Deployment and Rollback
+- **Rollout of New Features**: New features are rolled out through a controlled process, often using feature toggles and canary releases, to minimize impact on users.
+- **Rollback Mechanisms**: In case of any issues post-deployment, we have mechanisms in place for quick rollback to ensure system stability and minimize downtime. [Learn more](https://learn.microsoft.com/en-us/azure/architecture/framework/devops/release-engineering-rollback)
+
+This release engineering approach ensures that the IE Bank App is delivered with high quality and reliability, with processes in place to handle any issues swiftly and efficiently.
+
  
 ### Security (SE)
 
