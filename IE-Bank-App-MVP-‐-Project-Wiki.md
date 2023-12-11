@@ -53,8 +53,8 @@ To be the ultimate digital banking solution that seamlessly blends convenience a
 Our mission is to provide a simple, secure, and smart digital banking experience that elevates financial well-being. We're here to simplify your finances, boost your confidence in transactions, and help you reach your financial dreams. We pledge to redefine digital banking, adapt to your evolving needs, and guard your financial security with unwavering commitment.
 
 ##Product Vision Board
+![VISION](https://github.com/IE-bank-team/ie-bank-back/assets/77933300/51316524-1b33-45ee-b72c-1317c2e924f2)
 
-![image.png](/.attachments/image-3e5d0fef-aab3-4124-8a25-65575b7ade72.png)
 
 ##MVP Objectives and Key Results (OKRs)
 The OKRs will serve as measurable benchmarks to guarantee the success of the MVP, ensuring that it aligns with our product vision and mission.
