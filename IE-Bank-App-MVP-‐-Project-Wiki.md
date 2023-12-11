@@ -150,22 +150,25 @@ The IE Bank app leverages Docker to create containerized environments for its ba
 
 ### Application Architecture Diagram
 The Application Architecture Diagram provides a visual representation of the system's structural framework. It highlights the key components and their interconnections within the application, offering an overview of how resources and functionalities are organised and interact.
-![Screenshot 2023-12-07 at 17.37.37.png](/.attachments/Screenshot%202023-12-07%20at%2017.37.37-3a5766ff-ac0d-4b12-bc0e-51e443fb43a9.png)
+<img width="915" alt="Screenshot 2023-12-11 at 11 19 47" src="https://github.com/IE-bank-team/ie-bank-back/assets/118908954/c5def962-8ce4-4c43-8449-c3a4f2c81d20">
+
 
 ### Component Diagram
 The **Component Diagram** presented below illustrates the application's structure, showing components for front end and back end integration for user and admin roles.
-![Screenshot 2023-12-09 at 21.00.56.png](/.attachments/Screenshot%202023-12-09%20at%2021.00.56-b3906e09-89cc-42a8-810b-c5533352e4d5.png)
+
+<img width="944" alt="Screenshot 2023-12-11 at 11 20 02" src="https://github.com/IE-bank-team/ie-bank-back/assets/118908954/7ac023d6-7ea9-43ed-85cd-b8861d443974">
 
 ### Sequence Diagrams for Identified Use Cases
 
 The **Use Case Diagram** displayed below outlines the user and admin actors, as well as the various use cases within the IE Bank Platform. While some use cases are shared between them, others remain distinct.
-![Screenshot 2023-12-08 at 15.50.57.png](/.attachments/Screenshot%202023-12-08%20at%2015.50.57-106b57bb-ccfa-4564-859e-2ff6f22a535d.png)
+<img width="669" alt="Screenshot 2023-12-11 at 11 20 19" src="https://github.com/IE-bank-team/ie-bank-back/assets/118908954/3ca6483f-c583-4f99-a83a-93f406eff714">
+
 The **Activity Flow Diagram** presented below illustrates the sequence of operations, including user and admin login, account creation, and transaction processing. It demonstrates how these actions are collectively managed by the user, backend, and frontend components of the system.
-![Screenshot 2023-12-09 at 14.05.38.png](/.attachments/Screenshot%202023-12-09%20at%2014.05.38-829186ce-dd79-490f-a472-00b3069795de.png)
+<img width="959" alt="Screenshot 2023-12-11 at 11 20 44" src="https://github.com/IE-bank-team/ie-bank-back/assets/118908954/cd262f45-7560-461a-9bce-0bf743558a98">
 
 ### Database Diagram
 The **Database Schema** emphasises table structures and relationships. The app manages a primary table for account information, serving as both customer login data and an additional table for admin user data. In the current version, admin values are hardcoded in the codebase, but future design plans include implementing a dedicated admin table and potentially adding a transactions table for detailed transaction information.
-![Screenshot 2023-12-08 at 15.02.26.png](/.attachments/Screenshot%202023-12-08%20at%2015.02.26-8461fa46-819e-4105-a93f-94568a102674.png)
+<img width="905" alt="Screenshot 2023-12-11 at 11 20 59" src="https://github.com/IE-bank-team/ie-bank-back/assets/118908954/f864a0b4-5b06-4739-9a9e-51ac58015b26">
 
 
 ## Adherence to 12 Factor App Principles in IE Bank App Design
