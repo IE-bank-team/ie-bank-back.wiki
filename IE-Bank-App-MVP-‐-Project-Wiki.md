@@ -492,39 +492,17 @@ This release engineering approach ensures that the IE Bank App is delivered with
 ### Introduction
 Slack serves as a central hub for streamlined communication and collaboration within our IE Bank development team. Integration with various tools enhances our Scrum processes and ensures efficient information flow.
 
-### Azure DevOps Integration
-- Utilizing the Azure Boards app with Slack allows us to seamlessly integrate updates and activities from Azure DevOps directly into designated Slack channels.
-- Learn more about using the [Azure Boards app with Slack](https://learn.microsoft.com/en-us/azure/devops/boards/integrations/slack?view=azure-devops).
+- **Azure DevOps Integration:** Utilizing the Azure Boards app with Slack allows us to seamlessly integrate updates and activities from Azure DevOps directly into designated Slack channels.
+- **GitHub Integration**: Coordinating pull requests and code reviews is streamlined through Slack, ensuring that the team stays informed about code changes. We use GitHub Actions with Slack integration for real-time notifications on code deployments.
+- **Zoom Integration:** Seamless integration with Zoom enhances our virtual meetings and ensures that team members stay connected.
 
-### GitHub Integration
-- Coordinating pull requests and code reviews is streamlined through Slack, ensuring that the team stays informed about code changes.
-- We use GitHub Actions with Slack integration for real-time notifications on code deployments.
-- Check out useful [GitHub Actions](https://github.com/marketplace/actions/slack-send) for integrating GitHub with Slack.
-
-### Zoom Integration
-- Seamless integration with Zoom enhances our virtual meetings and ensures that team members stay connected.
-- Learn more about using [Slack with Zoom](https://support.zoom.us/hc/en-us/articles/115005947643-Using-Slack-with-Zoom) for a cohesive virtual collaboration experience.
-
-### How to Access Slack Integrations
-- Team members can access these integrations by navigating to the dedicated channels or using specific Slack commands.
-- For detailed instructions on accessing and configuring these integrations, refer to our internal documentation or contact the Slack channel admin.
 
 ### Benefits
 - **Real-time Updates:** Stay informed about Azure DevOps activities, GitHub code changes, and Zoom meetings without leaving Slack.
 - **Centralized Communication:** Keep all relevant information in one place, improving team collaboration and reducing the need to switch between platforms.
 - **Immediate Notifications:** Receive timely notifications about code deployments, pull requests, and virtual meetings, enhancing team responsiveness.
 
-### How to Use Slack for Scrum Ceremonies
-- **Sprint Review:** The Product Owner can use Slack to announce the start of the Sprint Review, share the agenda, and gather feedback from team members.
-- **Daily Standups:** Team members can provide daily standup updates through designated Slack channels, ensuring everyone is aligned on daily progress.
-- **Retrospectives:** Create dedicated channels for retrospectives, allowing team members to share insights and improvement suggestions.
-
 These Slack integrations enhance our Agile practices, providing a collaborative environment that fosters effective communication and accelerates our development workflows.
-
-*Note: Ensure that all team members are granted the necessary permissions to access and use these Slack integrations.*
-
-For any assistance or additional information, please reach out to the Slack channel admin or refer to our internal documentation.
-
 
 ## Getting Started
 
